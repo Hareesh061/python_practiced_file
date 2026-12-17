@@ -75,12 +75,13 @@ class Student(Person):
 
     # Convert object into dictionary for JSON
     def to_dict(self):
-        return {
-            "id": self.student_id,
-            "name": self.name,
-            "age": self.age,
-            "marks": self.__marks
-        }
+     return {
+        "id": self.student_id,
+        "name": self.name,
+        "age": self.age,
+        "marks": self.__marks,
+        "scholarship": isinstance(self, ScholarshipStudent)
+    }
 
 
 # INHERITANCE + POLYMORPHISM

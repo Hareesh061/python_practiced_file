@@ -90,3 +90,108 @@ def search_student(service):
         print("Please enter a valid student ID!")
 
 
+def update_student(service):
+
+    try:
+        student_id = int(input("Enter Student ID: "))
+        service.update_student(student_id)
+
+    except ValueError as error:
+        print("Error:", error)
+
+
+def delete_student(service):
+
+    try:
+        student_id = int(input("Enter Student ID: "))
+        service.delete_student(student_id)
+
+    except ValueError:
+        print("Invalid Student ID!")
+
+
+# Demonstrating different function types
+def demonstrate_functions():
+
+    print("\n--- FUNCTION DEMONSTRATIONS ---")
+
+    # Normal function with positional arguments
+    print(student_information("Hareesh", 25))
+
+    # Function with *args
+    print("Average:", calculate_average(80, 90, 70))
+
+    # Lambda
+    print("Square:", get_square(5))
+
+    # Recursion
+    print("Factorial:", factorial(5))
+
+    # Function with **kwargs
+    display_information(
+        course="Python",
+        level="Beginner",
+        duration="7 Days"
+    )
+
+
+# Main application
+def main():
+
+    service = StudentService()
+
+    try:
+
+        while True:
+
+            show_menu()
+
+            try:
+                choice = int(input("Enter your choice: "))
+
+                if choice == 1:
+                    add_student(service)
+
+                elif choice == 2:
+                    service.display_students()
+
+                elif choice == 3:
+                    search_student(service)
+
+                elif choice == 4:
+                    update_student(service)
+
+                elif choice == 5:
+                    delete_student(service)
+
+                elif choice == 6:
+                    service.display_passed_students()
+
+                elif choice == 7:
+                    service.sort_students()
+
+                elif choice == 8:
+                    demonstrate_functions()
+
+                elif choice == 9:
+                    print("Thank you for using the application!")
+                    break
+
+                else:
+                    print("Invalid choice! Select 1 to 9.")
+
+            except ValueError:
+                print("Please enter a valid menu number!")
+
+            except Exception as error:
+                print("Something went wrong:", error)
+
+    except KeyboardInterrupt:
+        print("\nApplication interrupted by user.")
+
+    finally:
+        print("Application closed.")
+
+
+if __name__ == "__main__":
+    main()

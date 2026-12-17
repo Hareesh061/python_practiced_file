@@ -1,0 +1,13 @@
+[
+    {
+        "id": 1,
+        "name": "Ram",
+        "age": 18,
+        "marks": [
+            30.0,
+            20.0,
+            30.0
+        ],
+        "scholarship": false
+    }
+]
